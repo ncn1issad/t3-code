@@ -1,30 +1,53 @@
-# Catppuccin for [T3 Code](https://t3.codes)
+<h3 align="center">
+	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/logos/exports/1544x1544_circle.png" width="100" alt="Logo"/><br/>
+	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/misc/transparent.png" height="30" width="0px"/>
+	Catppuccin for <a href="https://t3.codes">T3 Code</a>
+	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/misc/transparent.png" height="30" width="0px"/>
+</h3>
 
-Soothing pastel themes for T3 Code on desktop and web. Choose from four Catppuccin flavors and all 14 accent colors.
+<p align="center">
+	<a href="https://github.com/ncn1issad/t3-code/stargazers"><img src="https://img.shields.io/github/stars/ncn1issad/t3-code?colorA=363a4f&colorB=b7bdf8&style=for-the-badge"></a>
+	<a href="https://github.com/ncn1issad/t3-code/issues"><img src="https://img.shields.io/github/issues/ncn1issad/t3-code?colorA=363a4f&colorB=f5a97f&style=for-the-badge"></a>
+	<a href="https://github.com/ncn1issad/t3-code/contributors"><img src="https://img.shields.io/github/contributors/ncn1issad/t3-code?colorA=363a4f&colorB=a6da95&style=for-the-badge"></a>
+</p>
+
+<p align="center">
+	<img src="assets/preview.webp"/>
+</p>
 
 ## Previews
 
-![T3 Code with the Lavender accent in Latte, Frappé, Macchiato, and Mocha](assets/preview.webp)
-
-[🌻 Latte](assets/latte.webp) · [🪴 Frappé](assets/frappe.webp) · [🌺 Macchiato](assets/macchiato.webp) · [🌿 Mocha](assets/mocha.webp)
+<details>
+<summary>🌻 Latte</summary>
+<img src="assets/latte.webp"/>
+</details>
+<details>
+<summary>🪴 Frappé</summary>
+<img src="assets/frappe.webp"/>
+</details>
+<details>
+<summary>🌺 Macchiato</summary>
+<img src="assets/macchiato.webp"/>
+</details>
+<details>
+<summary>🌿 Mocha</summary>
+<img src="assets/mocha.webp"/>
+</details>
 
 ## Usage
 
 Verified with T3 Code v0.1.13.
 
-1. Choose a theme from the table below. On GitHub, open **Raw** to copy the JSON.
-2. In T3 Code, open **Settings → Appearance → Create theme → Import theme**. Paste the JSON or select the saved file.
-3. Select the imported theme. Frappé, Macchiato, and Mocha each include Latte in the same accent for light mode. To pair two different accents, select the light and dark halves independently in **Settings → Appearance**.
+### GUI
 
-On a machine running a T3 Code environment, publish and select a theme for that environment with the CLI. Run this from the repository root.
+1. Choose a theme from [`themes/`](./themes/) (or pick one from the table below). On GitHub, open **Raw** to copy or save the JSON.
+2. Open T3 Code and go to **Settings** > **Appearance** > **Create theme** > **Import theme**, then paste the JSON or select the saved file.
+3. Select the imported theme.
 
-```sh
-t3 theme set ./themes/catppuccin-mocha-lavender.json
-```
+Frappé, Macchiato, and Mocha each include Latte in the same accent for light mode. To pair two different accents, select the light and dark halves independently in **Settings** > **Appearance**.
 
-T3 Code v0.1.13 lists up to 32 environment theme files. Publish a selection that fits the limit, including any themes already installed. [T3 Code appearance docs](https://github.com/pingdotgg/t3code/blob/main/docs/user/appearance.md)
-
-## Themes
+<details>
+<summary>All themes (4 flavors × 14 accents)</summary>
 
 | Accent | 🌻 Latte | 🪴 Frappé | 🌺 Macchiato | 🌿 Mocha |
 | --- | --- | --- | --- | --- |
@@ -43,30 +66,48 @@ T3 Code v0.1.13 lists up to 32 environment theme files. Publish a selection that
 | Blue | [JSON](themes/catppuccin-latte-blue.json) | [JSON](themes/catppuccin-frappe-blue.json) | [JSON](themes/catppuccin-macchiato-blue.json) | [JSON](themes/catppuccin-mocha-blue.json) |
 | Lavender | [JSON](themes/catppuccin-latte-lavender.json) | [JSON](themes/catppuccin-frappe-lavender.json) | [JSON](themes/catppuccin-macchiato-lavender.json) | [JSON](themes/catppuccin-mocha-lavender.json) |
 
-## Development
+</details>
 
-All 56 JSON files come from the same [theme mapping](src/theme.mjs), [interaction CSS](src/interactions.css), and [Catppuccin v1.8.0 palette](https://github.com/catppuccin/palette/blob/v1.8.0/palette.json). The mapping carries over the sidebar, toolbar, composer, and terminal styling from the customized Mocha Lavender theme, including accent colors on hovered, focused, and selected controls. It adjusts foreground colors where needed for contrast and uses the original palette swatches for filled controls.
+### CLI
 
-With Node.js 20 or newer, regenerate and verify the theme files.
+On a machine running a T3 Code environment, publish and select a theme from the repository root:
 
 ```sh
-node scripts/generate.mjs
-node scripts/generate.mjs --check
-node --test
+t3 theme set ./themes/catppuccin-mocha-lavender.json
 ```
 
-Update the four Lavender screenshots under `assets/` at the same dimensions, then rebuild the cover with [Catwalk](https://github.com/catppuccin/catwalk).
+> [!NOTE]
+> T3 Code v0.1.13 lists up to 32 environment theme files. Publish a selection that fits within this limit, including any themes already installed. See the [T3 Code appearance docs](https://github.com/pingdotgg/t3code/blob/main/docs/user/appearance.md) for details.
+
+## Development
+
+Install [Whiskers](https://github.com/catppuccin/whiskers), Catppuccin's theme generator, to regenerate all 56 theme files in [`themes/`](./themes/) from [`t3-code.tera`](./t3-code.tera):
+
+```sh
+whiskers t3-code.tera
+```
+
+To update the previews, replace the four Lavender screenshots in [`assets/`](./assets/) at the same dimensions and rebuild `assets/preview.webp` with [Catwalk](https://github.com/catppuccin/catwalk):
 
 ```sh
 catwalk --directory assets --output preview.webp
 ```
 
-The GitHub repository is `catppuccin-t3-code`. It uses `main` as its default branch and the topics `catppuccin`, `theme`, and `t3-code`. [Catppuccin port guidelines](https://github.com/catppuccin/catppuccin/blob/main/docs/port-creation.md)
+## 💝 Thanks to
 
-## Thanks to
+- [ncn1issad](https://github.com/ncn1issad)
+- [jainvaibhav671](https://github.com/jainvaibhav671) (original [Catppuccin Mocha theme in T3 Themes](https://t3themes.com/themes/catppuccin-mocha/))
 
-- [ncn1issad](https://github.com/ncn1issad) for the customized Mocha Lavender design.
-- [jainvaibhav671](https://github.com/jainvaibhav671) for the original [Catppuccin Mocha theme in T3 Themes](https://t3themes.com/themes/catppuccin-mocha/).
-- [Catppuccin](https://github.com/catppuccin) for the palettes and port tools.
+&nbsp;
 
-[MIT License](LICENSE)
+<p align="center">
+	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/footers/gray0_ctp_on_line.svg?sanitize=true" />
+</p>
+
+<p align="center">
+	Copyright &copy; 2021-present <a href="https://github.com/catppuccin" target="_blank">Catppuccin Org</a>
+</p>
+
+<p align="center">
+	<a href="https://github.com/catppuccin/catppuccin/blob/main/LICENSE"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=License&message=MIT&logoColor=d9e0ee&colorA=363a4f&colorB=b7bdf8"/></a>
+</p>
