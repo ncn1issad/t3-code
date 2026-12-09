@@ -1,0 +1,325 @@
+---
+whiskers:
+  version: "^2.5.1"
+  matrix:
+    - flavor
+    - accent
+  filename: "themes/catppuccin-{{ flavor.identifier }}-{{ accent }}.json"
+  hex_format: "#{{r}}{{g}}{{b}}{{z}}"
+---
+{%- macro lin(v) -%}
+  {%- set c = v / 255 -%}
+  {%- if c <= 0.04045 -%}
+    {{ c / 12.92 }}
+  {%- else -%}
+    {%- set u = (c + 0.055) / 1.055 -%}
+    {%- set a = u * u -%}
+    {%- set y = 0.5 + 0.5 * a -%}
+    {%- set y = (4 * y + a / (y * y * y * y)) / 5 -%}
+    {%- set y = (4 * y + a / (y * y * y * y)) / 5 -%}
+    {%- set y = (4 * y + a / (y * y * y * y)) / 5 -%}
+    {%- set y = (4 * y + a / (y * y * y * y)) / 5 -%}
+    {%- set y = (4 * y + a / (y * y * y * y)) / 5 -%}
+    {%- set y = (4 * y + a / (y * y * y * y)) / 5 -%}
+    {%- set y = (4 * y + a / (y * y * y * y)) / 5 -%}
+    {{ a * y }}
+  {%- endif -%}
+{%- endmacro lin -%}
+
+{%- macro lum(color) -%}
+  {%- set r = self::lin(v=color.rgb.r) | float -%}
+  {%- set g = self::lin(v=color.rgb.g) | float -%}
+  {%- set b = self::lin(v=color.rgb.b) | float -%}
+  {{ 0.2126 * r + 0.7152 * g + 0.0722 * b }}
+{%- endmacro lum -%}
+
+{%- macro foreground_on_key(bg, colors, black, white) -%}
+  {%- set bg_lum = self::lum(color=bg) | float -%}
+  {%- if bg_lum >= 0.179 -%}
+    {%- set candidates = ["base", "text", "crust", "black", "white"] -%}
+  {%- else -%}
+    {%- set candidates = ["base", "text", "crust", "white", "black"] -%}
+  {%- endif -%}
+  {%- set_global chosen = "" -%}
+  {%- for key in candidates -%}
+    {%- if key == "black" -%}
+      {%- set fg = black -%}
+    {%- elif key == "white" -%}
+      {%- set fg = white -%}
+    {%- else -%}
+      {%- set fg = colors[key] -%}
+    {%- endif -%}
+    {%- set fg_lum = self::lum(color=fg) | float -%}
+    {%- if fg_lum > bg_lum -%}
+      {%- set ratio = (fg_lum + 0.05) / (bg_lum + 0.05) -%}
+    {%- else -%}
+      {%- set ratio = (bg_lum + 0.05) / (fg_lum + 0.05) -%}
+    {%- endif -%}
+    {%- if ratio >= 4.5 -%}
+      {%- set_global chosen = key -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {{ chosen }}
+{%- endmacro foreground_on_key -%}
+
+{%- macro foreground_on(bg, colors, black, white) -%}
+  {%- set key = self::foreground_on_key(bg=bg, colors=colors, black=black, white=white) -%}
+  {%- if key == "black" -%}
+    {{ black.hex }}
+  {%- elif key == "white" -%}
+    {{ white.hex }}
+  {%- else -%}
+    {{ colors[key].hex }}
+  {%- endif -%}
+{%- endmacro foreground_on -%}
+
+{%- macro readable_tone(color, backgrounds, dark, minimum=4.5) -%}
+  {%- set end = if(cond=dark, t=color | mod(lightness=100), f=color | mod(lightness=0)) -%}
+  {%- set_global bg_lums = [] -%}
+  {%- for bg in backgrounds -%}
+    {%- set_global bg_lums = bg_lums | concat(with=self::lum(color=bg) | float) -%}
+  {%- endfor -%}
+  {%- set_global chosen = end.hex -%}
+  {%- for percent in range(end=101) -%}
+    {%- if percent == 0 -%}
+      {%- set candidate = color -%}
+    {%- else -%}
+      {%- set candidate = end | mix(color=color, amount=percent / 100) -%}
+    {%- endif -%}
+    {%- set cl = self::lum(color=candidate) | float -%}
+    {%- set_global ok = true -%}
+    {%- for bl in bg_lums -%}
+      {%- if cl > bl -%}
+        {%- set ratio = (cl + 0.05) / (bl + 0.05) -%}
+      {%- else -%}
+        {%- set ratio = (bl + 0.05) / (cl + 0.05) -%}
+      {%- endif -%}
+      {%- if ratio < minimum -%}
+        {%- set_global ok = false -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if ok -%}
+      {%- set_global chosen = candidate.hex -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {{ chosen }}
+{%- endmacro readable_tone -%}
+
+{%- macro palette_colors(colors, accent, dark, pad) -%}
+  {%- set black = colors.base | mod(lightness=0) -%}
+  {%- set white = colors.base | mod(lightness=100) -%}
+  {%- set accent_color = colors[accent] -%}
+  {%- set action_fg_key = self::foreground_on_key(bg=accent_color, colors=colors, black=black, white=white) -%}
+  {%- if action_fg_key == "black" -%}
+    {%- set action_fg = black -%}
+  {%- elif action_fg_key == "white" -%}
+    {%- set action_fg = white -%}
+  {%- else -%}
+    {%- set action_fg = colors[action_fg_key] -%}
+  {%- endif -%}
+  {%- set action_fg_lum = self::lum(color=action_fg) | float -%}
+  {%- set accent_lum = self::lum(color=accent_color) | float -%}
+  {%- set hover_target = if(cond=action_fg_lum < accent_lum, t=white, f=black) -%}
+  {%- set border = if(cond=dark, t=colors.surface1, f=colors.surface0) -%}
+  {%- set status_surface = if(cond=dark, t=colors.surface0, f=colors.crust) -%}
+  {%- set status_bgs = [colors.base, status_surface] -%}
+  {%- set search = colors.yellow | mix(color=colors.base, amount=if(cond=dark, t=0.66, f=0.5)) -%}
+  {%- set focus_bgs = [colors.base, colors.mantle, colors.crust, colors.surface0, colors.surface2] -%}
+  {%- set accent_status_fg = self::readable_tone(color=accent_color, backgrounds=status_bgs, dark=dark) -%}
+  {%- set hover_color = hover_target | mix(color=accent_color, amount=if(cond=dark, t=0.24, f=0.14)) -%}
+  {%- set scrollbar_hover = if(cond=dark, t=colors.surface2, f=colors.surface1) -%}
+{{ pad }}"canvas": "{{ colors.base.hex }}",
+{{ pad }}"chrome": "{{ colors.mantle.hex }}",
+{{ pad }}"toolbar": "{{ colors.mantle.hex }}",
+{{ pad }}"toolbarForeground": "{{ colors.text.hex }}",
+{{ pad }}"toolbarBorder": "{{ border.hex }}",
+{{ pad }}"toolbarControl": "{{ status_surface.hex }}",
+{{ pad }}"toolbarControlForeground": "{{ colors.text.hex }}",
+{{ pad }}"toolbarControlHover": "{{ border.hex }}",
+{{ pad }}"surface": "{{ colors.base.hex }}",
+{{ pad }}"surfaceRaised": "{{ colors.surface0.hex }}",
+{{ pad }}"surfaceOverlay": "{{ colors.surface1.hex }}",
+{{ pad }}"text": "{{ colors.text.hex }}",
+{{ pad }}"textMuted": "{{ self::readable_tone(color=colors.subtext0, backgrounds=[colors.base, colors.mantle], dark=dark) }}",
+{{ pad }}"border": "{{ border.hex }}",
+{{ pad }}"input": "{{ colors.surface0.hex }}",
+{{ pad }}"focus": "{{ self::readable_tone(color=accent_color, backgrounds=focus_bgs, dark=dark, minimum=3) }}",
+{{ pad }}"accent": "{{ accent_color.hex }}",
+{{ pad }}"accentForeground": "{{ action_fg.hex }}",
+{{ pad }}"secondary": "{{ border.hex }}",
+{{ pad }}"secondaryForeground": "{{ colors.text.hex }}",
+{{ pad }}"muted": "{{ status_surface.hex }}",
+{{ pad }}"mutedForeground": "{{ self::readable_tone(color=colors.subtext0, backgrounds=[status_surface], dark=dark) }}",
+{{ pad }}"placeholder": "{{ self::readable_tone(color=colors.overlay0, backgrounds=[colors.surface0, colors.base], dark=dark) }}",
+{{ pad }}"secondaryLabel": "{{ self::readable_tone(color=colors.subtext1, backgrounds=[colors.base, colors.mantle], dark=dark) }}",
+{{ pad }}"iconMuted": "{{ self::readable_tone(color=colors.overlay1, backgrounds=[colors.base, colors.surface0], dark=dark, minimum=3) }}",
+{{ pad }}"error": "{{ colors.red.hex }}",
+{{ pad }}"errorForeground": "{{ self::readable_tone(color=colors.red, backgrounds=status_bgs, dark=dark) }}",
+{{ pad }}"errorSurface": "{{ status_surface.hex }}",
+{{ pad }}"warning": "{{ colors.yellow.hex }}",
+{{ pad }}"warningForeground": "{{ self::readable_tone(color=colors.yellow, backgrounds=status_bgs, dark=dark) }}",
+{{ pad }}"warningSurface": "{{ status_surface.hex }}",
+{{ pad }}"update": "{{ accent_color.hex }}",
+{{ pad }}"updateForeground": "{{ accent_status_fg }}",
+{{ pad }}"updateSurface": "{{ status_surface.hex }}",
+{{ pad }}"accentSurface": "{{ status_surface.hex }}",
+{{ pad }}"accentSurfaceForeground": "{{ accent_status_fg }}",
+{{ pad }}"messageSurface": "{{ colors.mantle.hex }}",
+{{ pad }}"messageForeground": "{{ colors.text.hex }}",
+{{ pad }}"messageAction": "{{ accent_color.hex }}",
+{{ pad }}"messageActionForeground": "{{ action_fg.hex }}",
+{{ pad }}"messageActionHover": "{{ hover_color.hex }}",
+{{ pad }}"codeBackground": "{{ colors.mantle.hex }}",
+{{ pad }}"codeForeground": "{{ colors.text.hex }}",
+{{ pad }}"searchMatchBackground": "{{ search.hex }}",
+{{ pad }}"searchMatchForeground": "{{ self::foreground_on(bg=search, colors=colors, black=black, white=white) }}",
+{{ pad }}"searchMatchActiveBackground": "{{ colors.peach.hex }}",
+{{ pad }}"searchMatchActiveForeground": "{{ self::foreground_on(bg=colors.peach, colors=colors, black=black, white=white) }}",
+{{ pad }}"sidebar": "{{ colors.crust.hex }}",
+{{ pad }}"sidebarForeground": "{{ self::readable_tone(color=colors.text, backgrounds=[colors.crust, colors.surface2], dark=dark) }}",
+{{ pad }}"sidebarMutedForeground": "{{ self::readable_tone(color=colors.subtext0, backgrounds=[colors.crust], dark=dark) }}",
+{{ pad }}"sidebarControlSurface": "{{ colors.base.hex }}",
+{{ pad }}"sidebarRowHover": "{{ colors.surface0.hex }}",
+{{ pad }}"sidebarRowActive": "{{ colors.surface1.hex }}",
+{{ pad }}"sidebarRowSelected": "{{ colors.surface2.hex }}",
+{{ pad }}"sidebarBorder": "{{ border.hex }}",
+{{ pad }}"terminalBackground": "{{ colors.crust.hex }}",
+{{ pad }}"terminalForeground": "{{ colors.text.hex }}",
+{{ pad }}"terminalCursor": "{{ self::readable_tone(color=accent_color, backgrounds=[colors.crust], dark=dark, minimum=3) }}",
+{{ pad }}"terminalSelection": "{{ border.hex }}",
+{{ pad }}"terminalScrollbar": "{{ border.hex }}",
+{{ pad }}"terminalScrollbarHover": "{{ scrollbar_hover.hex }}"
+{%- endmacro palette_colors -%}
+
+{%- macro interaction_vars(selector, colors, accent, dark) -%}
+  {%- set accent_color = colors[accent] -%}
+  {%- set interaction = self::readable_tone(color=accent_color, backgrounds=[colors.base, colors.mantle, colors.crust, colors.surface0, colors.surface1], dark=dark) -%}
+  {%- set sidebar_interaction = self::readable_tone(color=accent_color, backgrounds=[colors.base, colors.mantle, colors.crust, colors.surface0, colors.surface2], dark=dark) -%}
+{{ selector }} {
+  --catppuccin-interaction: {{ interaction }};
+  --catppuccin-sidebar-interaction: {{ sidebar_interaction }};
+}
+{%- endmacro interaction_vars -%}
+
+{%- macro interactions_css(root) -%}
+{{ root }} :where([data-slot="sidebar"], [data-thread-item], [data-slot="sidebar-menu-button"]) {
+  --catppuccin-interaction: var(--catppuccin-sidebar-interaction);
+}
+
+{{ root }} :where(
+  button, a[href], summary, label[for],
+  [role="button"], [role="link"], [role="tab"], [role="option"],
+  [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"],
+  [data-thread-item], [data-active-tab], [data-selected-tab],
+  [data-composer-item-id], [data-slot="sidebar-menu-button"],
+  [data-slot="select-trigger"], [data-slot="select-item"],
+  [data-slot="combobox-trigger"], [data-slot="combobox-item"],
+  [data-slot="autocomplete-trigger"], [data-slot="autocomplete-item"],
+  [data-slot="command-item"], [data-slot="toggle"],
+  [data-slot="menu-item"], [data-slot="menu-radio-item"],
+  [data-slot="menu-checkbox-item"], [data-slot="menu-sub-trigger"],
+  [data-thread-terminal-drawer] [class~="group/tab"],
+  [data-slot="popover-popup"] [data-highlighted]
+):is(
+  :hover, :focus-visible, :active,
+  [data-highlighted]:not([data-highlighted="false"]),
+  [data-pressed]:not([data-pressed="false"]),
+  [data-selected]:not([data-selected="false"]),
+  [data-checked]:not([data-checked="false"]),
+  [data-active]:not([data-active="false"]),
+  [data-popup-open],
+  [data-active-tab="true"], [data-selected-tab="true"],
+  [aria-pressed="true"], [aria-expanded="true"],
+  [aria-selected="true"], [aria-checked="true"],
+  [aria-current]:not([aria-current="false"]),
+  [data-thread-item]:has([aria-current]:not([aria-current="false"])),
+  [data-thread-terminal-drawer] [class~="group/tab"][class~="bg-accent"],
+  [data-thread-terminal-drawer] button[class~="bg-accent/50"]
+):not(:where(
+  :disabled, [disabled], [aria-disabled="true"], [data-disabled],
+  [type="submit"], [data-variant="destructive"],
+  [class~="bg-primary"], [class~="bg-message-action"],
+  [class~="bg-destructive"], [class~="bg-destructive/90"],
+  [class~="hover:bg-destructive"], [class~="text-primary-foreground"],
+  [class~="text-message-action-foreground"], [class~="text-destructive-foreground"],
+  [data-slot="switch"], [data-slot="checkbox"], [data-slot="radio"]
+)) {
+  --control-icon-color: var(--catppuccin-interaction) !important;
+  color: var(--catppuccin-interaction) !important;
+  font-weight: 600 !important;
+
+  & :is(
+    [data-composer-control-label], [data-chat-provider-model-picker-label],
+    [data-slot="menu-item-label"], [data-slot="select-item-text"],
+    [data-slot="combobox-item-content"],
+    :is(span, strong, small, div):is(
+      [class~="text-foreground"], [class~="text-muted-foreground"],
+      [class~="text-muted-foreground/70"], [class~="text-foreground/70"],
+      [class~="text-sidebar-foreground"], [class~="text-sidebar-muted-foreground"],
+      [class~="font-normal"], [class~="font-medium"]
+    ),
+    svg.lucide
+  ):not(:where(
+    :is(
+      :disabled, [disabled], [aria-disabled="true"], [data-disabled],
+      [type="submit"], [data-variant="destructive"],
+      [class~="bg-primary"], [class~="bg-message-action"],
+      [class~="bg-destructive"], [class~="bg-destructive/90"],
+      [class~="hover:bg-destructive"], [class~="text-primary-foreground"],
+      [class~="text-message-action-foreground"], [class~="text-destructive-foreground"],
+      [data-slot="switch"], [data-slot="checkbox"], [data-slot="radio"]
+    ),
+    :is(
+      :disabled, [disabled], [aria-disabled="true"], [data-disabled],
+      [type="submit"], [data-variant="destructive"],
+      [class~="bg-primary"], [class~="bg-message-action"],
+      [class~="bg-destructive"], [class~="bg-destructive/90"],
+      [class~="hover:bg-destructive"], [class~="text-primary-foreground"],
+      [class~="text-message-action-foreground"], [class~="text-destructive-foreground"],
+      [data-slot="switch"], [data-slot="checkbox"], [data-slot="radio"]
+    ) *
+  )) {
+    color: var(--catppuccin-interaction) !important;
+    font-weight: 600 !important;
+
+    &:is(svg.lucide) {
+      stroke-width: 2.35 !important;
+    }
+  }
+}
+{%- endmacro interactions_css -%}
+
+{%- macro theme_css(flavor, latte, accent) -%}
+  {%- set light_root = ":root:not(.dark)" -%}
+  {%- set css_root = if(cond=flavor.dark, t=":root", f=light_root) -%}
+{{ self::interaction_vars(selector=light_root, colors=latte.colors, accent=accent, dark=false) }}
+{% if flavor.dark %}
+{{ self::interaction_vars(selector=":root.dark", colors=flavor.colors, accent=accent, dark=true) }}
+{% endif %}
+{{ self::interactions_css(root=css_root) }}
+{%- endmacro theme_css -%}
+{%- set css = self::theme_css(flavor=flavor, latte=flavors.latte, accent=accent) -%}
+{
+  "version": 1,
+  "id": "catppuccin-{{ flavor.identifier }}-{{ accent }}",
+  "name": "Catppuccin {{ flavor.name }} ({{ flavor.colors[accent].name }})",
+  "appearance": "{{ if(cond=flavor.dark, t="dark", f="light") }}",
+  "collection": {
+    "id": "catppuccin",
+    "label": "Catppuccin"
+  },
+  "colors": {
+{{ self::palette_colors(colors=flavor.colors, accent=accent, dark=flavor.dark, pad="    ") }}
+  },
+{%- if flavor.dark %}
+  "variants": {
+    "light": {
+{{ self::palette_colors(colors=flavors.latte.colors, accent=accent, dark=false, pad="      ") }}
+    }
+  },
+{%- endif %}
+  "css": {{ css | trim | json_encode }}
+}

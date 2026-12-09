@@ -5,7 +5,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node scripts/generate.mjs",
-    "check": "node scripts/generate.mjs --check && node --test"
+    "build": "whiskers t3-code.tera",
+    "check": "whiskers t3-code.tera --check && node --test",
+    "test": "node --test"
   }
 }

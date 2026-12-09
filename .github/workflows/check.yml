@@ -10,7 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: catppuccin/setup-whiskers@v2
+      - run: whiskers t3-code.tera --check
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: npm run check
+      - run: node --test
