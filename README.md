@@ -51,20 +51,20 @@ Frappé, Macchiato, and Mocha each include Latte in the same accent for light mo
 
 | Accent | 🌻 Latte | 🪴 Frappé | 🌺 Macchiato | 🌿 Mocha |
 | --- | --- | --- | --- | --- |
-| Rosewater | [JSON](themes/catppuccin-latte-rosewater.json) | [JSON](themes/catppuccin-frappe-rosewater.json) | [JSON](themes/catppuccin-macchiato-rosewater.json) | [JSON](themes/catppuccin-mocha-rosewater.json) |
-| Flamingo | [JSON](themes/catppuccin-latte-flamingo.json) | [JSON](themes/catppuccin-frappe-flamingo.json) | [JSON](themes/catppuccin-macchiato-flamingo.json) | [JSON](themes/catppuccin-mocha-flamingo.json) |
-| Pink | [JSON](themes/catppuccin-latte-pink.json) | [JSON](themes/catppuccin-frappe-pink.json) | [JSON](themes/catppuccin-macchiato-pink.json) | [JSON](themes/catppuccin-mocha-pink.json) |
-| Mauve | [JSON](themes/catppuccin-latte-mauve.json) | [JSON](themes/catppuccin-frappe-mauve.json) | [JSON](themes/catppuccin-macchiato-mauve.json) | [JSON](themes/catppuccin-mocha-mauve.json) |
-| Red | [JSON](themes/catppuccin-latte-red.json) | [JSON](themes/catppuccin-frappe-red.json) | [JSON](themes/catppuccin-macchiato-red.json) | [JSON](themes/catppuccin-mocha-red.json) |
-| Maroon | [JSON](themes/catppuccin-latte-maroon.json) | [JSON](themes/catppuccin-frappe-maroon.json) | [JSON](themes/catppuccin-macchiato-maroon.json) | [JSON](themes/catppuccin-mocha-maroon.json) |
-| Peach | [JSON](themes/catppuccin-latte-peach.json) | [JSON](themes/catppuccin-frappe-peach.json) | [JSON](themes/catppuccin-macchiato-peach.json) | [JSON](themes/catppuccin-mocha-peach.json) |
-| Yellow | [JSON](themes/catppuccin-latte-yellow.json) | [JSON](themes/catppuccin-frappe-yellow.json) | [JSON](themes/catppuccin-macchiato-yellow.json) | [JSON](themes/catppuccin-mocha-yellow.json) |
-| Green | [JSON](themes/catppuccin-latte-green.json) | [JSON](themes/catppuccin-frappe-green.json) | [JSON](themes/catppuccin-macchiato-green.json) | [JSON](themes/catppuccin-mocha-green.json) |
-| Teal | [JSON](themes/catppuccin-latte-teal.json) | [JSON](themes/catppuccin-frappe-teal.json) | [JSON](themes/catppuccin-macchiato-teal.json) | [JSON](themes/catppuccin-mocha-teal.json) |
-| Sky | [JSON](themes/catppuccin-latte-sky.json) | [JSON](themes/catppuccin-frappe-sky.json) | [JSON](themes/catppuccin-macchiato-sky.json) | [JSON](themes/catppuccin-mocha-sky.json) |
-| Sapphire | [JSON](themes/catppuccin-latte-sapphire.json) | [JSON](themes/catppuccin-frappe-sapphire.json) | [JSON](themes/catppuccin-macchiato-sapphire.json) | [JSON](themes/catppuccin-mocha-sapphire.json) |
-| Blue | [JSON](themes/catppuccin-latte-blue.json) | [JSON](themes/catppuccin-frappe-blue.json) | [JSON](themes/catppuccin-macchiato-blue.json) | [JSON](themes/catppuccin-mocha-blue.json) |
-| Lavender | [JSON](themes/catppuccin-latte-lavender.json) | [JSON](themes/catppuccin-frappe-lavender.json) | [JSON](themes/catppuccin-macchiato-lavender.json) | [JSON](themes/catppuccin-mocha-lavender.json) |
+| Rosewater | [JSON](themes/latte/catppuccin-latte-rosewater.json) | [JSON](themes/frappe/catppuccin-frappe-rosewater.json) | [JSON](themes/macchiato/catppuccin-macchiato-rosewater.json) | [JSON](themes/mocha/catppuccin-mocha-rosewater.json) |
+| Flamingo | [JSON](themes/latte/catppuccin-latte-flamingo.json) | [JSON](themes/frappe/catppuccin-frappe-flamingo.json) | [JSON](themes/macchiato/catppuccin-macchiato-flamingo.json) | [JSON](themes/mocha/catppuccin-mocha-flamingo.json) |
+| Pink | [JSON](themes/latte/catppuccin-latte-pink.json) | [JSON](themes/frappe/catppuccin-frappe-pink.json) | [JSON](themes/macchiato/catppuccin-macchiato-pink.json) | [JSON](themes/mocha/catppuccin-mocha-pink.json) |
+| Mauve | [JSON](themes/latte/catppuccin-latte-mauve.json) | [JSON](themes/frappe/catppuccin-frappe-mauve.json) | [JSON](themes/macchiato/catppuccin-macchiato-mauve.json) | [JSON](themes/mocha/catppuccin-mocha-mauve.json) |
+| Red | [JSON](themes/latte/catppuccin-latte-red.json) | [JSON](themes/frappe/catppuccin-frappe-red.json) | [JSON](themes/macchiato/catppuccin-macchiato-red.json) | [JSON](themes/mocha/catppuccin-mocha-red.json) |
+| Maroon | [JSON](themes/latte/catppuccin-latte-maroon.json) | [JSON](themes/frappe/catppuccin-frappe-maroon.json) | [JSON](themes/macchiato/catppuccin-macchiato-maroon.json) | [JSON](themes/mocha/catppuccin-mocha-maroon.json) |
+| Peach | [JSON](themes/latte/catppuccin-latte-peach.json) | [JSON](themes/frappe/catppuccin-frappe-peach.json) | [JSON](themes/macchiato/catppuccin-macchiato-peach.json) | [JSON](themes/mocha/catppuccin-mocha-peach.json) |
+| Yellow | [JSON](themes/latte/catppuccin-latte-yellow.json) | [JSON](themes/frappe/catppuccin-frappe-yellow.json) | [JSON](themes/macchiato/catppuccin-macchiato-yellow.json) | [JSON](themes/mocha/catppuccin-mocha-yellow.json) |
+| Green | [JSON](themes/latte/catppuccin-latte-green.json) | [JSON](themes/frappe/catppuccin-frappe-green.json) | [JSON](themes/macchiato/catppuccin-macchiato-green.json) | [JSON](themes/mocha/catppuccin-mocha-green.json) |
+| Teal | [JSON](themes/latte/catppuccin-latte-teal.json) | [JSON](themes/frappe/catppuccin-frappe-teal.json) | [JSON](themes/macchiato/catppuccin-macchiato-teal.json) | [JSON](themes/mocha/catppuccin-mocha-teal.json) |
+| Sky | [JSON](themes/latte/catppuccin-latte-sky.json) | [JSON](themes/frappe/catppuccin-frappe-sky.json) | [JSON](themes/macchiato/catppuccin-macchiato-sky.json) | [JSON](themes/mocha/catppuccin-mocha-sky.json) |
+| Sapphire | [JSON](themes/latte/catppuccin-latte-sapphire.json) | [JSON](themes/frappe/catppuccin-frappe-sapphire.json) | [JSON](themes/macchiato/catppuccin-macchiato-sapphire.json) | [JSON](themes/mocha/catppuccin-mocha-sapphire.json) |
+| Blue | [JSON](themes/latte/catppuccin-latte-blue.json) | [JSON](themes/frappe/catppuccin-frappe-blue.json) | [JSON](themes/macchiato/catppuccin-macchiato-blue.json) | [JSON](themes/mocha/catppuccin-mocha-blue.json) |
+| Lavender | [JSON](themes/latte/catppuccin-latte-lavender.json) | [JSON](themes/frappe/catppuccin-frappe-lavender.json) | [JSON](themes/macchiato/catppuccin-macchiato-lavender.json) | [JSON](themes/mocha/catppuccin-mocha-lavender.json) |
 
 </details>
 
@@ -73,7 +73,7 @@ Frappé, Macchiato, and Mocha each include Latte in the same accent for light mo
 On a machine running a T3 Code environment, publish and select a theme from the repository root:
 
 ```sh
-t3 theme set ./themes/catppuccin-mocha-lavender.json
+t3 theme set ./themes/mocha/catppuccin-mocha-lavender.json
 ```
 
 > [!NOTE]
@@ -81,7 +81,7 @@ t3 theme set ./themes/catppuccin-mocha-lavender.json
 
 ## Development
 
-Install [Whiskers](https://github.com/catppuccin/whiskers), Catppuccin's theme generator, to regenerate all 56 theme files in [`themes/`](./themes/) from [`t3-code.tera`](./t3-code.tera):
+Install [Whiskers](https://whiskers.catppuccin.com), Catppuccin's theme generator, to regenerate all 56 theme files in [`themes/`](./themes/) from [`t3-code.tera`](./t3-code.tera):
 
 ```sh
 whiskers t3-code.tera

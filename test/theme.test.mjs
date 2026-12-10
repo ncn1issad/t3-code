@@ -132,7 +132,7 @@ function contrast(first, second) {
 }
 
 function loadTheme(flavorId, accentId) {
-  const filename = `catppuccin-${flavorId}-${accentId}.json`;
+  const filename = `${flavorId}/catppuccin-${flavorId}-${accentId}.json`;
   return JSON.parse(readFileSync(new URL(filename, themesDirectory), "utf8"));
 }
 
@@ -149,7 +149,7 @@ test("themes directory contains all 56 distinct T3 Code v1 themes", () => {
     const accentHexes = new Set();
     for (const [accentId, accentName] of accents) {
       const id = `catppuccin-${flavor.id}-${accentId}`;
-      expectedFiles.add(`${id}.json`);
+      expectedFiles.add(`${flavor.id}/${id}.json`);
       const theme = loadTheme(flavor.id, accentId);
 
       ids.add(theme.id);
@@ -177,9 +177,14 @@ test("themes directory contains all 56 distinct T3 Code v1 themes", () => {
     assert.equal(accentHexes.size, accents.length, flavor.id);
   }
 
-  const actualFiles = new Set(
-    readdirSync(themesDirectory).filter((name) => name.endsWith(".json")),
-  );
+  const actualFiles = new Set();
+  const actualEntries = readdirSync(themesDirectory, { withFileTypes: true });
+  for (const entry of actualEntries) {
+    assert.ok(entry.isDirectory(), `unexpected file in themes/: ${entry.name}`);
+    for (const file of readdirSync(new URL(`${entry.name}/`, themesDirectory))) {
+      actualFiles.add(`${entry.name}/${file}`);
+    }
+  }
   assert.deepEqual(actualFiles, expectedFiles);
   assert.equal(ids.size, 56);
 });
